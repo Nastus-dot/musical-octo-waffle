@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d32">
+  <meta name="description" content="Узнайте, как живут лягушки, чем они удивительны и почему им нужна наша помощь.">
+  <title>Лягушки — маленькие хранители больших вод</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #153d32;
+      --moss: #315d43;
+      --lime: #d3ec8b;
+      --cream: #f7f5eb;
+      --ink: #20342b;
+      --muted: #64746a;
+      --orange: #e88750;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: 0;
+      left: 0;
+      color: white;
+    }
+
+    .nav {
+      display: flex;
+      min-height: 88px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid rgb(255 255 255 / 22%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 1.05rem;
+      font-weight: 750;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--forest);
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      font-size: .9rem;
+    }
+
+    .nav-links a {
+      color: rgb(255 255 255 / 84%);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--lime); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 690px;
+      padding: 170px 0 94px;
+      background:
+        radial-gradient(ellipse at 75% 55%, rgb(91 135 76 / 36%), transparent 34%),
+        linear-gradient(125deg, #153d32 2%, #1d503b 58%, #315d43 100%);
+      color: white;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -9%;
+      bottom: -180px;
+      left: -9%;
+      height: 270px;
+      border-radius: 50% 50% 0 0;
+      background: var(--cream);
+      content: "";
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 0;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--lime);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.2rem, 6.4vw, 5.7rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+
+    h1 em {
+      color: var(--lime);
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin-bottom: 32px;
+      color: rgb(255 255 255 / 75%);
+      font-size: 1.05rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--forest);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #e0f4a8; }
+    .button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+    .frog-art {
+      position: relative;
+      display: grid;
+      min-height: 390px;
+      place-items: center;
+    }
+
+    .sun {
+      position: absolute;
+      top: 25px;
+      right: 45px;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: #f2c879;
+      opacity: .95;
+    }
+
+    .art-ring {
+      position: absolute;
+      width: min(390px, 90%);
+      aspect-ratio: 1;
+      border: 1px solid rgb(211 236 139 / 28%);
+      border-radius: 50%;
+    }
+
+    .art-ring::before, .art-ring::after {
+      position: absolute;
+      border: 1px solid rgb(211 236 139 / 20%);
+      border-radius: 50%;
+      content: "";
+      inset: 20px;
+    }
+
+    .art-ring::after { inset: 42px; }
+
+    .frog-emoji {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 22px 18px rgb(6 32 21 / 30%));
+      font-size: clamp(9rem, 21vw, 16rem);
+      line-height: 1;
+      transform: rotate(-8deg);
+    }
+
+    .art-note {
+      position: absolute;
+      right: 0;
+      bottom: 35px;
+      padding: 12px 16px;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 10%);
+      backdrop-filter: blur(8px);
+      color: rgb(255 255 255 / 82%);
+      font-size: .78rem;
+    }
+
+    .art-note strong {
+      display: block;
+      color: white;
+      font-size: .9rem;
+    }
+
+    main { position: relative; z-index: 1; }
+
+    .intro {
+      display: grid;
+      padding: 36px 0 80px;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 64px;
+    }
+
+    .section-label {
+      margin-bottom: 15px;
+      color: var(--moss);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      color: var(--forest);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: -.05em;
+      line-height: 1.08;
+    }
+
+    .intro p:last-child {
+      max-width: 590px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .facts-section {
+      padding: 72px 0 82px;
+      background: #e9eddd;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 { margin-bottom: 0; }
+
+    .section-heading > p {
+      max-width: 340px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .fact-card {
+      min-height: 245px;
+      padding: 28px;
+      border: 1px solid rgb(21 61 50 / 9%);
+      border-radius: 18px;
+      background: rgb(255 255 255 / 65%);
+    }
+
+    .fact-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 27px;
+      place-items: center;
+      border-radius: 14px;
+      background: #dce8c8;
+      font-size: 1.45rem;
+    }
+
+    .fact-card h3 {
+      margin-bottom: 9px;
+      color: var(--forest);
+      font-size: 1.13rem;
+      letter-spacing: -.02em;
+    }
+
+    .fact-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .species {
+      padding: 94px 0;
+    }
+
+    .species-layout {
+      display: grid;
+      align-items: center;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+    }
+
+    .species-copy > p:not(.section-label) {
+      max-width: 440px;
+      color: var(--muted);
+    }
+
+    .species-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .species-item {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 17px 20px;
+      border: 1px solid rgb(21 61 50 / 10%);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .species-emoji {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #eaf0dc;
+      font-size: 1.7rem;
+    }
+
+    .species-item h3 {
+      margin-bottom: 2px;
+      color: var(--forest);
+      font-size: 1rem;
+    }
+
+    .species-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .protect {
+      padding: 54px 0;
+      background: var(--forest);
+      color: white;
+    }
+
+    .protect-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .protect h2 {
+      max-width: 620px;
+      margin-bottom: 12px;
+      color: white;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .protect p {
+      max-width: 580px;
+      margin: 0;
+      color: rgb(255 255 255 / 70%);
+    }
+
+    .protect .button { flex: 0 0 auto; }
+
+    footer {
+      padding: 25px 0;
+      background: #103328;
+      color: rgb(255 255 255 / 63%);
+      font-size: .8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { min-height: 72px; }
+      .nav-links { gap: 14px; font-size: .78rem; }
+      .hero { min-height: auto; padding: 132px 0 105px; }
+      .hero-grid, .intro, .species-layout { grid-template-columns: 1fr; gap: 28px; }
+      .hero-grid { gap: 5px; }
+      .hero h1 { max-width: 550px; }
+      .hero-copy { max-width: 510px; }
+      .frog-art { min-height: 280px; }
+      .sun { top: 5px; right: 12%; width: 70px; height: 70px; }
+      .art-ring { width: 260px; }
+      .frog-emoji { font-size: 11rem; }
+      .art-note { right: 4%; bottom: 10px; }
+      .intro { padding: 28px 0 62px; gap: 14px; }
+      .facts-section { padding: 58px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 14px; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .fact-card { min-height: 0; }
+      .fact-icon { margin-bottom: 18px; }
+      .species { padding: 66px 0; }
+      .species-layout { gap: 26px; }
+      .protect-inner { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand { font-size: .9rem; }
+      .brand-mark { width: 32px; height: 32px; }
+      .nav-links { gap: 10px; font-size: .72rem; }
+      .frog-art { min-height: 245px; }
+      .frog-emoji { font-size: 9.5rem; }
+      .art-ring { width: 225px; }
+      .footer-inner { flex-direction: column; gap: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Главная навигация">
+      <a class="brand" href="#" aria-label="Ква! — на главную">
+        <span class="brand-mark" aria-hidden="true">🐸</span>
+        <span>Ква!</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">О лягушках</a>
+        <a href="#facts">Факты</a>
+        <a href="#species">Виды</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Знакомьтесь поближе</p>
+        <h1 id="hero-title">Маленькие хранители <em>больших вод</em></h1>
+        <p class="hero-copy">Они поют после дождя, ловят комаров языком-молнией и чувствуют себя как дома и в воде, и на суше. Время узнать лягушек получше.</p>
+        <a class="button" href="#about">Прыгнуть в историю <span aria-hidden="true">&nbsp;↓</span></a>
+      </div>
+      <div class="frog-art" aria-label="Иллюстрация лягушки" role="img">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="art-ring" aria-hidden="true"></span>
+        <span class="frog-emoji" aria-hidden="true">🐸</span>
+        <span class="art-note"><strong>Амфибии</strong>Мастера двух миров</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro wrap" id="about">
+      <div>
+        <p class="section-label">Кто такие лягушки?</p>
+        <h2>Не просто обитатели пруда</h2>
+      </div>
+      <p>Лягушки — земноводные: их жизнь часто начинается в воде, а взрослые особи могут исследовать сушу. У них нет чешуи, зато есть удивительная кожа, которая помогает дышать и впитывать влагу. А ещё лягушки — важная часть здоровой экосистемы.</p>
+    </section>
+
+    <section class="facts-section" id="facts">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Ква-факты</p>
+            <h2>Маленькие суперсилы</h2>
+          </div>
+          <p>За привычным «ква» скрывается целый набор удивительных способностей.</p>
+        </div>
+        <div class="facts-grid">
+          <article class="fact-card">
+            <span class="fact-icon" aria-hidden="true">👂</span>
+            <h3>Слышат всем телом</h3>
+            <p>Барабанная перепонка за глазами улавливает звуки, а кожа помогает чувствовать вибрации вокруг.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-icon" aria-hidden="true">⚡</span>
+            <h3>Язык быстрее взгляда</h3>
+            <p>Многие лягушки выбрасывают липкий язык за доли секунды — и ловят насекомых на лету.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-icon" aria-hidden="true">🌧️</span>
+            <h3>Кожа любит влагу</h3>
+            <p>Лягушки впитывают воду через кожу, поэтому чистые влажные места для них особенно важны.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="species wrap" id="species">
+      <div class="species-layout">
+        <div class="species-copy">
+          <p class="section-label">Большое разнообразие</p>
+          <h2>От тропического леса до дачного пруда</h2>
+          <p>Лягушки живут почти на всех континентах. Вот лишь несколько знакомых и необычных соседей нашего удивительного мира.</p>
+        </div>
+        <div class="species-list">
+          <article class="species-item">
+            <span class="species-emoji" aria-hidden="true">🌿</span>
+            <div><h3>Озерная лягушка</h3><p>Любит берега озер и тихие заводи</p></div>
+          </article>
+          <article class="species-item">
+            <span class="species-emoji" aria-hidden="true">🌳</span>
+            <div><h3>Древесная квакша</h3><p>Ловко лазает по листьям и веткам</p></div>
+          </article>
+          <article class="species-item">
+            <span class="species-emoji" aria-hidden="true">💧</span>
+            <div><h3>Стеклянная лягушка</h3><p>У некоторых видов кожа на брюшке почти прозрачная</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="protect" id="protect">
+      <div class="wrap protect-inner">
+        <div>
+          <p class="section-label">Беречь просто</p>
+          <h2>Чистый пруд — хороший дом</h2>
+          <p>Не оставляйте мусор у воды, берегите прибрежные растения и наблюдайте за лягушками издалека. Их хрупкому дому нужна наша забота.</p>
+        </div>
+        <a class="button" href="#about">Узнать больше <span aria-hidden="true">&nbsp;↑</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>🐸 Сделано с любовью к лягушкам</p>
+      <p>Маленький сайт о больших чудесах природы</p>
+    </div>
+  </footer>
+</body>
+</html>
